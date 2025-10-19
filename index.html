@@ -18,6 +18,7 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow: hidden;
       transition: opacity 0.3s ease;
       touch-action: manipulation;
@@ -165,53 +166,84 @@
 
     /* Tối ưu cho điện thoại dọc */
     @media (max-width: 480px) {
+      body {
+        justify-content: flex-start;
+        min-height: 100dvh;
+        padding: calc(env(safe-area-inset-top, 0px) + clamp(24px, 10vh, 44px))
+                 clamp(16px, 7vw, 28px)
+                 calc(env(safe-area-inset-bottom, 0px) + clamp(24px, 10vh, 40px))
+                 clamp(16px, 7vw, 28px);
+        gap: clamp(18px, 6vh, 28px);
+      }
+
+      .click-area {
+        inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      }
+
       .gift-wrapper {
-        max-width: 320px;
-        margin-top: clamp(8vh, 12vw, 80px);
-        padding: 6px;
+        width: min(100%, 340px);
+        margin-top: 0;
+        padding: clamp(14px, 5vw, 20px);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 18px 34px rgba(214, 51, 108, 0.18);
+        backdrop-filter: blur(10px);
+        gap: clamp(10px, 3vw, 20px);
       }
       
       .gift-container {
-        max-width: 260px;
+        max-width: clamp(210px, 70vw, 270px);
       }
       
       :root {
-        --hop-width: min(65vw, 220px);
-        --hop-height: min(45vw, 150px);
-        --nap-width: min(72vw, 250px);
-        --nap-height: min(28vw, 95px);
+        --hop-width: min(70vw, 230px);
+        --hop-height: min(48vw, 150px);
+        --nap-width: min(80vw, 260px);
+        --nap-height: min(32vw, 98px);
       }
       
       .hint-text {
-        font-size: clamp(0.7rem, 4.5vw, 0.9rem);
-        margin-top: clamp(10px, 3.5vw, 18px);
-        padding: 0 12px;
+        font-size: clamp(0.85rem, 5vw, 1.05rem);
+        margin-top: clamp(16px, 5vw, 28px);
+        padding: clamp(10px, 3vw, 16px) clamp(18px, 6vw, 26px);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.75);
+        box-shadow: 0 10px 24px rgba(214, 51, 108, 0.18);
       }
     }
 
     /* Tối ưu cho màn hình rất nhỏ */
     @media (max-height: 500px) or (max-width: 360px) {
+      body {
+        padding: calc(env(safe-area-inset-top, 0px) + clamp(16px, 8vh, 32px))
+                 clamp(14px, 6vw, 22px)
+                 calc(env(safe-area-inset-bottom, 0px) + clamp(18px, 8vh, 32px))
+                 clamp(14px, 6vw, 22px);
+        gap: clamp(14px, 5vh, 24px);
+      }
+
       .gift-wrapper {
-        max-width: 280px;
-        margin-top: clamp(6vh, 10vw, 60px);
-        padding: 4px;
+        width: min(100%, 300px);
+        margin-top: 0;
+        padding: clamp(10px, 4vw, 16px);
       }
       
       .gift-container {
-        max-width: 240px;
+        max-width: clamp(190px, 74vw, 230px);
       }
       
       :root {
-        --hop-width: min(70vw, 200px);
-        --hop-height: min(48vw, 140px);
-        --nap-width: min(78vw, 230px);
-        --nap-height: min(30vw, 85px);
+        --hop-width: min(78vw, 200px);
+        --hop-height: min(52vw, 140px);
+        --nap-width: min(88vw, 240px);
+        --nap-height: min(36vw, 88px);
       }
       
       .hint-text {
-        font-size: clamp(0.65rem, 5vw, 0.85rem);
-        margin-top: clamp(8px, 3vw, 15px);
-        line-height: 1.2;
+        font-size: clamp(0.78rem, 5.5vw, 0.95rem);
+        margin-top: clamp(10px, 4vw, 18px);
+        line-height: 1.3;
       }
     }
 
